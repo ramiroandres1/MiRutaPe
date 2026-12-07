@@ -1,0 +1,51 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="Casos de uso" name="Casos de uso">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="960" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="sistema" value="App de transporte (Mi Ruta Pe)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=2;fillColor=none;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="160" y="40" width="590" height="880" as="geometry"/></mxCell>
+        <mxCell id="cu01" value="CU01 · Registrarse" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="180" y="76" width="240" height="68" as="geometry"/></mxCell>
+        <mxCell id="cu02" value="CU02 · Consultar ruta y paraderos" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="180" y="166" width="240" height="68" as="geometry"/></mxCell>
+        <mxCell id="cu03" value="CU03 · Ver ubicación y llegada del bus" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="180" y="256" width="240" height="68" as="geometry"/></mxCell>
+        <mxCell id="cu04" value="CU04 · Recargar billetera" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="180" y="346" width="240" height="68" as="geometry"/></mxCell>
+        <mxCell id="cu05" value="CU05 · Pagar pasaje con QR" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="180" y="436" width="240" height="68" as="geometry"/></mxCell>
+        <mxCell id="cu12" value="CU12 · Reportar ocupación" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="180" y="526" width="240" height="68" as="geometry"/></mxCell>
+        <mxCell id="cu13" value="CU13 · Avisar espera en paradero" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="180" y="616" width="240" height="68" as="geometry"/></mxCell>
+        <mxCell id="cu06" value="CU06 · Iniciar y cerrar viaje" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="180" y="706" width="240" height="68" as="geometry"/></mxCell>
+        <mxCell id="cu07" value="CU07 · Consultar validaciones" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="180" y="796" width="240" height="68" as="geometry"/></mxCell>
+        <mxCell id="cu08" value="CU08 · Consultar liquidación" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="470" y="116" width="240" height="68" as="geometry"/></mxCell>
+        <mxCell id="cu09" value="CU09 · Administrar rutas, horarios y flota" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="470" y="226" width="240" height="68" as="geometry"/></mxCell>
+        <mxCell id="cu10" value="CU10 · Verificar saldo" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="470" y="436" width="240" height="68" as="geometry"/></mxCell>
+        <mxCell id="cu11" value="CU11 · Enviar ubicación GPS" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="470" y="706" width="240" height="68" as="geometry"/></mxCell>
+        <mxCell id="pasajero" value="Pasajero" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontStyle=1;strokeColor=#1E6FD9;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="60" y="300" width="30" height="60" as="geometry"/></mxCell>
+        <mxCell id="chofer" value="Chofer" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1"><mxGeometry x="60" y="650" width="30" height="60" as="geometry"/></mxCell>
+        <mxCell id="inspector" value="Inspector" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1"><mxGeometry x="60" y="800" width="30" height="60" as="geometry"/></mxCell>
+        <mxCell id="propietario" value="Propietario" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1"><mxGeometry x="820" y="120" width="30" height="60" as="geometry"/></mxCell>
+        <mxCell id="administrador" value="Administrador" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1"><mxGeometry x="820" y="250" width="30" height="60" as="geometry"/></mxCell>
+        <mxCell id="pasarela" value="«sistema»&lt;br&gt;Pasarela de pagos" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="790" y="350" width="120" height="60" as="geometry"/></mxCell>
+        <mxCell id="gps" value="«sistema»&lt;br&gt;Sistema GPS" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="790" y="710" width="120" height="60" as="geometry"/></mxCell>
+        <mxCell id="a0" value="" style="endArrow=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="pasajero" target="cu01"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="a1" value="" style="endArrow=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="pasajero" target="cu02"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="a2" value="" style="endArrow=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="pasajero" target="cu03"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="a3" value="" style="endArrow=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="pasajero" target="cu04"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="a4" value="" style="endArrow=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="pasajero" target="cu05"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="a5" value="" style="endArrow=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="pasajero" target="cu12"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="a6" value="" style="endArrow=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="pasajero" target="cu13"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="a7" value="" style="endArrow=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="chofer" target="cu05"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="a8" value="" style="endArrow=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="chofer" target="cu13"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="a9" value="" style="endArrow=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="chofer" target="cu06"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="a10" value="" style="endArrow=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="inspector" target="cu07"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="a11" value="" style="endArrow=none;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="propietario" target="cu08"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="a12" value="" style="endArrow=none;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="administrador" target="cu08"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="a13" value="" style="endArrow=none;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="administrador" target="cu09"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="a14" value="" style="endArrow=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cu04" target="pasarela"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="a15" value="" style="endArrow=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cu11" target="gps"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="inc1" value="«include»" style="endArrow=open;endSize=10;dashed=1;html=1;fontSize=11;" edge="1" parent="1" source="cu05" target="cu10"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="inc2" value="«include»" style="endArrow=open;endSize=10;dashed=1;html=1;fontSize=11;" edge="1" parent="1" source="cu06" target="cu11"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="ext1" value="«extend»" style="endArrow=open;endSize=10;dashed=1;html=1;fontSize=11;" edge="1" parent="1" source="cu04" target="cu05"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="ext2" value="«extend»" style="endArrow=open;endSize=10;dashed=1;html=1;fontSize=11;" edge="1" parent="1" source="cu12" target="cu05"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
