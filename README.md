@@ -45,6 +45,16 @@ php artisan serve
 
 Para probarlo desde el celular en la misma red Wi-Fi: `php artisan serve --host=0.0.0.0` y entra con la IP de tu PC. La cámara para leer el QR solo funciona con HTTPS o en `localhost`; sin eso, el chofer puede escribir el código que aparece debajo del QR.
 
+## Publicar la demo en Render (gratis)
+
+El repositorio trae un `Dockerfile` y un `render.yaml`. En el hosting la app usa SQLite dentro del contenedor y carga los datos de prueba cada vez que arranca, así que no hace falta una base de datos aparte.
+
+1. Crea una cuenta en <https://render.com> (se puede entrar con GitHub).
+2. **New → Blueprint**, elige este repositorio y confirma. Render lee `render.yaml` y construye la imagen (tarda unos minutos).
+3. Al terminar, la app queda en `https://miruta-pe-xxxx.onrender.com`.
+
+En el plan gratuito el servicio se duerme tras 15 minutos sin visitas y tarda alrededor de un minuto en despertar. Al despertar, los datos vuelven a los de prueba.
+
 ## Cuentas de prueba
 
 En la pantalla de inicio de sesión hay botones de **entrada rápida** (solo con `APP_DEMO=true`). Todas usan la contraseña `demo1234`:

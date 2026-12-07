@@ -19,6 +19,7 @@ use App\Services\Seguimiento;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 /**
  * Datos de demostración. Las rutas son de ejemplo: siguen avenidas reales de Lima
@@ -31,26 +32,35 @@ class DatabaseSeeder extends Seeder
 {
     private const CLAVE = 'demo1234';
 
+    /** Todo en una transacción y la contraseña cifrada una sola vez: así la siembra tarda segundos también en SQLite. */
     public function run(): void
+    {
+        $this->clave = Hash::make(self::CLAVE);
+        DB::transaction(fn () => $this->sembrar());
+    }
+
+    private string $clave;
+
+    private function sembrar(): void
     {
         mt_srand(2026);
 
         // --- Usuarios principales ---
         $lucia = User::create(['name' => 'Lucía Ramos', 'dni' => '70000001', 'telefono' => '987654321',
-            'rol' => 'pasajero', 'email' => 'pasajero@miruta.pe', 'password' => self::CLAVE]);
+            'rol' => 'pasajero', 'email' => 'pasajero@miruta.pe', 'password' => $this->clave]);
         $carlos = User::create(['name' => 'Carlos Quispe', 'dni' => '40000001', 'telefono' => '912345678',
-            'rol' => 'chofer', 'email' => 'chofer@miruta.pe', 'password' => self::CLAVE]);
+            'rol' => 'chofer', 'email' => 'chofer@miruta.pe', 'password' => $this->clave]);
         $jorge = User::create(['name' => 'Jorge Mendoza', 'dni' => '10000001', 'telefono' => '999111222',
-            'rol' => 'propietario', 'email' => 'dueno@miruta.pe', 'password' => self::CLAVE]);
+            'rol' => 'propietario', 'email' => 'dueno@miruta.pe', 'password' => $this->clave]);
         User::create(['name' => 'Administración Mi Ruta', 'dni' => '00000001',
-            'rol' => 'admin', 'email' => 'admin@miruta.pe', 'password' => self::CLAVE]);
+            'rol' => 'admin', 'email' => 'admin@miruta.pe', 'password' => $this->clave]);
         $rosa = User::create(['name' => 'Rosa Huamán', 'dni' => '10000002',
-            'rol' => 'propietario', 'email' => 'rosa@miruta.pe', 'password' => self::CLAVE]);
+            'rol' => 'propietario', 'email' => 'rosa@miruta.pe', 'password' => $this->clave]);
 
         $nombresChofer = ['Miguel Torres', 'Pedro Salazar', 'Luis Chávez', 'Javier Flores', 'Andrés Rojas'];
         $choferes = collect($nombresChofer)->map(fn ($n, $i) => User::create([
             'name' => $n, 'dni' => (string) (40000002 + $i), 'rol' => 'chofer',
-            'email' => 'chofer'.($i + 2).'@miruta.pe', 'password' => self::CLAVE,
+            'email' => 'chofer'.($i + 2).'@miruta.pe', 'password' => $this->clave,
         ]));
 
         $nombres = ['Ana', 'José', 'María', 'Diego', 'Carmen', 'Renzo', 'Valeria', 'Bruno', 'Sofía', 'Kevin',
@@ -62,7 +72,7 @@ class DatabaseSeeder extends Seeder
         foreach ($nombres as $i => $n) {
             $pasajeros->push(User::create([
                 'name' => $n.' '.$apellidos[$i % 10], 'dni' => (string) (70000002 + $i), 'rol' => 'pasajero',
-                'email' => 'pasajero'.($i + 2).'@miruta.pe', 'password' => self::CLAVE,
+                'email' => 'pasajero'.($i + 2).'@miruta.pe', 'password' => $this->clave,
             ]));
         }
 

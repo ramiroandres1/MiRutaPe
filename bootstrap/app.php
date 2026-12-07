@@ -13,6 +13,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias(['rol' => \App\Http\Middleware\VerificarRol::class]);
         $middleware->redirectGuestsTo(fn () => route('login'));
+        // En el hosting el HTTPS termina en el balanceador: confiar en sus cabeceras para generar enlaces https.
+        $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //
