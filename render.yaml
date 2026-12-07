@@ -22,8 +22,11 @@ services:
         value: sqlite
       - key: DB_DATABASE
         value: /var/www/html/database/database.sqlite
+      # Clave fija y sesión en cookie: la sesión sigue válida aunque el servicio se duerma y se reinicie.
+      - key: APP_KEY
+        generateValue: true
       - key: SESSION_DRIVER
-        value: database
+        value: cookie
       - key: CACHE_STORE
         value: database
       - key: QUEUE_CONNECTION

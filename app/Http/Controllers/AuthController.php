@@ -67,6 +67,10 @@ class AuthController extends Controller
     public function demo(Request $request, string $rol)
     {
         abort_unless(config('app.demo') && isset(self::DEMO[$rol]), 404);
+        if (Auth::check()) {
+            Auth::logout();
+            $request->session()->invalidate();
+        }
         Auth::login(User::where('email', self::DEMO[$rol])->firstOrFail());
         $request->session()->regenerate();
 

@@ -18,8 +18,10 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [AuthController::class, 'entrar']);
     Route::get('/registro', [AuthController::class, 'registro'])->name('registro');
     Route::post('/registro', [AuthController::class, 'registrar']);
-    Route::post('/demo/{rol}', [AuthController::class, 'demo'])->name('demo');
 });
+// Entrada rápida de la demo: fuera de 'guest' para poder cambiar de rol con una sesión abierta.
+// También por GET, para compartir enlaces directos como /demo/chofer.
+Route::match(['get', 'post'], '/demo/{rol}', [AuthController::class, 'demo'])->name('demo');
 Route::post('/logout', [AuthController::class, 'salir'])->middleware('auth')->name('logout');
 
 // --- Datos en vivo para los mapas (cualquier usuario con sesión) ---
