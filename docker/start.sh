@@ -11,6 +11,12 @@ sed -i "s/<VirtualHost \*:80>/<VirtualHost *:${PORT}>/" /etc/apache2/sites-avail
 if [ -z "$APP_KEY" ]; then
   export APP_KEY="base64:$(head -c 32 /dev/urandom | base64)"
 fi
+# Render genera APP_KEY sin el prefijo "base64:" y Laravel la rechaza (error 500):
+# se deriva de ella una clave de 32 bytes, siempre la misma para el mismo valor.
+case "$APP_KEY" in
+  base64:*) ;;
+  *) export APP_KEY="$(php -r 'echo "base64:".base64_encode(hash("sha256", getenv("APP_KEY"), true));')" ;;
+esac
 # Render publica la URL del servicio en RENDER_EXTERNAL_URL.
 if [ -z "$APP_URL" ] && [ -n "$RENDER_EXTERNAL_URL" ]; then
   export APP_URL="$RENDER_EXTERNAL_URL"
