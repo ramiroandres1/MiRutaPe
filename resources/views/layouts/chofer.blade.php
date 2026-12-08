@@ -6,6 +6,7 @@
 </head>
 <body>
 <div class="movil" data-rol="chofer">
+    @include('partials.demo-banda')
     @yield('contenido')
 </div>
 @stack('scripts')

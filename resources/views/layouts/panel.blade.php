@@ -24,7 +24,11 @@
     </aside>
     <main class="principal">
         @if (config('app.demo'))
-            <div class="alerta alerta-info" style="margin-bottom:16px"><x-icono n="info" class="ico ico-sm"/> Modo demostración: los pagos y el GPS de los buses son simulados.</div>
+            <div class="alerta alerta-info" style="margin-bottom:16px"><x-icono n="info" class="ico ico-sm"/> <span style="flex:1">Modo demostración: los pagos y el GPS de los buses son simulados.</span>
+                <form method="POST" action="{{ route('logout') }}">@csrf
+                    <button class="enlace fuerte" style="white-space:nowrap">Cambiar de usuario</button>
+                </form>
+            </div>
         @endif
         @include('partials.alertas')
         @yield('contenido')

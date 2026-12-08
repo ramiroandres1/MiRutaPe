@@ -6,9 +6,7 @@
 </head>
 <body>
 <div class="movil" data-rol="pasajero" data-estado-url="{{ route('pasajero.estado') }}" data-ocupacion-url="{{ route('pasajero.ocupacion') }}">
-    @if (config('app.demo'))
-        <div class="demo-banda">MODO DEMOSTRACIÓN · los pagos y el GPS son simulados</div>
-    @endif
+    @include('partials.demo-banda')
     <main class="movil-contenido">
         @yield('contenido')
     </main>
