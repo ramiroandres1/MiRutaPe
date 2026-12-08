@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('dni', 8)->unique();
+            $table->string('dni', 8)->nullable()->unique(); // opcional: el pasajero no lo da al registrarse; el chofer sí
             $table->string('telefono', 15)->nullable();
             $table->enum('rol', ['pasajero', 'chofer', 'propietario', 'admin'])->default('pasajero');
             $table->string('qr_token', 40)->unique()->nullable();

@@ -6,7 +6,7 @@
     <h1 class="titulo-pagina">Más</h1>
     <div class="tarjeta fila" style="margin-top:14px">
         <div class="codigo-ruta oscuro" style="width:48px;height:48px;border-radius:50%">{{ mb_substr($u->name, 0, 1) }}</div>
-        <div class="crece"><div class="fuerte">{{ $u->name }}</div><div class="muted small">DNI {{ $u->dni }} · {{ $u->email }}</div></div>
+        <div class="crece"><div class="fuerte">{{ $u->name }}</div><div class="muted small">@if ($u->dni)DNI {{ $u->dni }} · @endif{{ $u->email }}</div></div>
     </div>
 
     <div class="seccion-titulo">Mis últimos viajes</div>

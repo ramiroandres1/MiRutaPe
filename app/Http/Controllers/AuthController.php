@@ -45,13 +45,11 @@ class AuthController extends Controller
     {
         $datos = $request->validate([
             'name' => ['required', 'string', 'max:100'],
-            'dni' => ['required', 'digits:8', 'unique:users,dni'],
             'telefono' => ['nullable', 'digits:9'],
             'email' => ['required', 'email', 'max:150', 'unique:users,email'],
             'password' => ['required', 'confirmed', Password::min(8)],
             'privacidad' => ['accepted'],
         ], [
-            'dni.unique' => 'Ya existe una cuenta con ese DNI.',
             'email.unique' => 'Ya existe una cuenta con ese correo.',
             'privacidad.accepted' => 'Debes aceptar la política de privacidad.',
         ]);

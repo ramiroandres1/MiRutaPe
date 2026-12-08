@@ -22,8 +22,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 /**
- * Datos de demostración. Las rutas son de ejemplo: siguen avenidas reales de Lima
- * (Av. Arequipa y Av. Javier Prado), pero los paraderos y horarios son inventados.
+ * Datos de demostración. Las rutas son de ejemplo: siguen avenidas reales de Lima y el Callao
+ * (Av. Arequipa, Javier Prado, Salaverry, Del Ejército, Grau en Barranco, Faucett, etc.),
+ * pero los paraderos y horarios son inventados.
  *
  * Cuentas de prueba (contraseña: demo1234):
  *   pasajero@miruta.pe · chofer@miruta.pe · dueno@miruta.pe · admin@miruta.pe
@@ -57,7 +58,8 @@ class DatabaseSeeder extends Seeder
         $rosa = User::create(['name' => 'Rosa Huamán', 'dni' => '10000002',
             'rol' => 'propietario', 'email' => 'rosa@miruta.pe', 'password' => $this->clave]);
 
-        $nombresChofer = ['Miguel Torres', 'Pedro Salazar', 'Luis Chávez', 'Javier Flores', 'Andrés Rojas'];
+        $nombresChofer = ['Miguel Torres', 'Pedro Salazar', 'Luis Chávez', 'Javier Flores', 'Andrés Rojas',
+            'Ricardo Gómez', 'Fernando Ccori', 'Julio Huertas', 'Manuel Palacios', 'Wilmer Soto'];
         $choferes = collect($nombresChofer)->map(fn ($n, $i) => User::create([
             'name' => $n, 'dni' => (string) (40000002 + $i), 'rol' => 'chofer',
             'email' => 'chofer'.($i + 2).'@miruta.pe', 'password' => $this->clave,
@@ -120,7 +122,86 @@ class DatabaseSeeder extends Seeder
             [-12.08560, -76.97500, 'Monterrico', 'Frente al Jockey Plaza'],
         ]);
 
-        foreach ([$r24, $r15] as $ruta) {
+        // Miraflores → Chorrillos (dos rutas)
+        $r73 = $this->crearRuta($this->linea($empresa, '73'), 'Ruta 73', 'Miraflores', 'Chorrillos', 2.00, '#16A34A', [
+            [-12.12180, -77.02960, 'Miraflores', 'Parque Kennedy'],
+            [-12.12420, -77.02970],
+            [-12.12620, -77.02980, 'Av. Larco', 'Av. Larco y Av. Benavides'],
+            [-12.12950, -77.03000],
+            [-12.13150, -77.02950, 'Av. Armendáriz', 'Av. Larco y Av. Armendáriz'],
+            [-12.13380, -77.02620],
+            [-12.13620, -77.02320],
+            [-12.14000, -77.02180, 'Barranco Norte', 'Av. Grau y Av. San Martín'],
+            [-12.14480, -77.02130],
+            [-12.14950, -77.02150, 'Barranco', 'Plaza de Barranco'],
+            [-12.15420, -77.02160],
+            [-12.15900, -77.02100, 'Defensores del Morro', 'Av. Defensores del Morro cdra. 2'],
+            [-12.16400, -77.02250],
+            [-12.16850, -77.02450, 'Chorrillos', 'Plaza de Armas de Chorrillos'],
+        ]);
+        $r18 = $this->crearRuta($this->linea($empresa, '18'), 'Ruta 18', 'Miraflores', 'Chorrillos', 2.50, '#9333EA', [
+            [-12.11980, -77.02980, 'Óvalo de Miraflores', 'Óvalo de Miraflores'],
+            [-12.12250, -77.02720],
+            [-12.12700, -77.02550, 'Vía Expresa', 'Av. Benavides y Vía Expresa'],
+            [-12.13250, -77.02460],
+            [-12.13800, -77.02300, 'Av. Paseo de la República', 'Av. Paseo de la República y Av. 28 de Julio, Barranco'],
+            [-12.14250, -77.02050],
+            [-12.14650, -77.01900, 'Barranco Este', 'Av. Bolognesi, Barranco'],
+            [-12.15300, -77.01800],
+            [-12.15850, -77.01720],
+            [-12.16300, -77.01650, 'Av. Huaylas', 'Av. Defensores del Morro y Av. Huaylas'],
+            [-12.17100, -77.01400],
+            [-12.17700, -77.01200, 'Matellini', 'Av. Ariosto Matellini, Chorrillos'],
+        ]);
+
+        // Jesús María → Miraflores (dos rutas)
+        $r9 = $this->crearRuta($this->linea($empresa, '9'), 'Ruta 9', 'Jesús María', 'Miraflores', 2.00, '#DC2626', [
+            [-12.07100, -77.04480, 'Jesús María', 'Campo de Marte'],
+            [-12.07600, -77.04580],
+            [-12.08100, -77.04680, 'Residencial San Felipe', 'Av. Salaverry y Av. Gregorio Escobedo'],
+            [-12.08600, -77.04780],
+            [-12.09050, -77.04850, 'Javier Prado Oeste', 'Av. Salaverry y Av. Javier Prado'],
+            [-12.09500, -77.04800],
+            [-12.09900, -77.04600, 'El Olivar', 'Av. Pezet, San Isidro'],
+            [-12.10350, -77.04300],
+            [-12.10800, -77.04000],
+            [-12.11120, -77.03830, 'Óvalo Gutiérrez', 'Óvalo Gutiérrez'],
+            [-12.11500, -77.03500],
+            [-12.11800, -77.03200, 'Comandante Espinar', 'Av. Comandante Espinar cdra. 6'],
+            [-12.11980, -77.02980, 'Óvalo de Miraflores', 'Óvalo de Miraflores'],
+        ]);
+        $r40 = $this->crearRuta($this->linea($empresa, '40'), 'Ruta 40', 'Jesús María', 'Miraflores', 2.50, '#0D9488', [
+            [-12.07700, -77.05450, 'Av. Brasil', 'Av. Brasil cdra. 22, Jesús María'],
+            [-12.08200, -77.05800],
+            [-12.08650, -77.06150, 'Av. Pershing', 'Av. Brasil y Av. Faustino Sánchez Carrión'],
+            [-12.09100, -77.06100],
+            [-12.09500, -77.06000, 'Magdalena', 'Av. Del Ejército, Magdalena del Mar'],
+            [-12.10000, -77.05700],
+            [-12.10500, -77.05300, 'Av. Del Ejército', 'Av. Del Ejército, San Isidro'],
+            [-12.11000, -77.04800],
+            [-12.11450, -77.04350, 'Miraflores Oeste', 'Av. Del Ejército y Av. Santa Cruz'],
+            [-12.11800, -77.03800],
+            [-12.12000, -77.03350, 'Av. José Pardo', 'Av. José Pardo cdra. 5'],
+            [-12.12180, -77.02960, 'Miraflores', 'Parque Kennedy'],
+        ]);
+
+        // Callao
+        $r12c = $this->crearRuta($this->linea($empresa, '12C'), 'Ruta 12C', 'Callao', 'Aeropuerto', 2.00, '#DB2777', [
+            [-12.06180, -77.14850, 'Callao', 'Plaza Grau'],
+            [-12.05900, -77.14350],
+            [-12.05650, -77.13900, 'Av. Sáenz Peña', 'Av. Sáenz Peña, Callao'],
+            [-12.05400, -77.13200],
+            [-12.05200, -77.12500, 'Av. Guardia Chalaca', 'Av. Guardia Chalaca, Callao'],
+            [-12.05050, -77.11800],
+            [-12.04950, -77.11000, 'Av. Faucett', 'Av. Elmer Faucett y Av. Óscar R. Benavides'],
+            [-12.04300, -77.10850],
+            [-12.03600, -77.10700, 'Av. Tomás Valle', 'Av. Elmer Faucett y Av. Tomás Valle'],
+            [-12.03000, -77.10600],
+            [-12.02400, -77.10900, 'Aeropuerto', 'Aeropuerto Jorge Chávez'],
+        ]);
+
+        $rutas = collect([$r24, $r15, $r73, $r18, $r9, $r40, $r12c])->keyBy('id');
+        foreach ($rutas as $ruta) {
             Horario::create(['ruta_id' => $ruta->id, 'hora_inicio' => '05:30', 'hora_fin' => '23:00', 'frecuencia_min' => 8]);
         }
 
@@ -132,6 +213,11 @@ class DatabaseSeeder extends Seeder
             ['D4K-219', 'Toyota Coaster', $r24, $rosa, $choferes[2]],
             ['F1P-330', 'Mercedes-Benz Sprinter', $r15, $rosa, $choferes[3]],
             ['G8R-774', 'Hyundai County', $r15, $rosa, $choferes[4]],
+            ['H3T-506', 'Toyota Coaster', $r73, $rosa, $choferes[5]],
+            ['J6L-128', 'Hyundai County', $r18, $rosa, $choferes[6]],
+            ['K2V-947', 'Mercedes-Benz Sprinter', $r9, $rosa, $choferes[7]],
+            ['M5N-613', 'Toyota Coaster', $r40, $rosa, $choferes[8]],
+            ['P9C-275', 'Hyundai County', $r12c, $rosa, $choferes[9]],
         ];
         $vehiculos = collect($flota)->map(fn ($f) => Vehiculo::create([
             'empresa_id' => $empresa->id, 'placa' => $f[0], 'modelo' => $f[1], 'ruta_id' => $f[2]->id,
@@ -142,7 +228,7 @@ class DatabaseSeeder extends Seeder
         $billeteras = Billetera::whereIn('user_id', $pasajeros->pluck('id'))->pluck('id', 'user_id');
         foreach (range(7, 1) as $diasAtras) {
             foreach ($vehiculos as $v) {
-                $ruta = $v->ruta_id === $r24->id ? $r24 : $r15;
+                $ruta = $rutas[$v->ruta_id];
                 $hora = Carbon::today()->subDays($diasAtras)->setTime(6, mt_rand(0, 40));
                 for ($n = 0; $n < 6; $n++) {
                     $this->viajeCerrado($v, $ruta, $hora->copy(), $pasajeros, $billeteras);
@@ -152,7 +238,7 @@ class DatabaseSeeder extends Seeder
         }
         // Viajes de hoy ya terminados
         foreach ($vehiculos->slice(1) as $v) {
-            $ruta = $v->ruta_id === $r24->id ? $r24 : $r15;
+            $ruta = $rutas[$v->ruta_id];
             $hora = Carbon::today()->setTime(6, mt_rand(0, 30));
             while ($hora->copy()->addMinutes(40)->lt(now()->subMinutes(30)) && $hora->hour < 21) {
                 $this->viajeCerrado($v, $ruta, $hora->copy(), $pasajeros, $billeteras);
@@ -182,13 +268,16 @@ class DatabaseSeeder extends Seeder
 
         // --- Buses circulando ahora (GPS simulado, recorren la ruta en bucle) ---
         $enRuta = [[$vehiculos[1], $r24, 0.05], [$vehiculos[2], $r24, 0.40], [$vehiculos[3], $r24, 0.72],
-            [$vehiculos[4], $r15, 0.15], [$vehiculos[5], $r15, 0.62]];
-        $niveles = [[2, 2, 3], [3, 3, 4, 3], [4, 5, 4], [1, 2], [3, 2, 3]];
+            [$vehiculos[4], $r15, 0.15], [$vehiculos[5], $r15, 0.62],
+            [$vehiculos[6], $r73, 0.30], [$vehiculos[7], $r18, 0.55], [$vehiculos[8], $r9, 0.20],
+            [$vehiculos[9], $r40, 0.45], [$vehiculos[10], $r12c, 0.35]];
+        $niveles = [[2, 2, 3], [3, 3, 4, 3], [4, 5, 4], [1, 2], [3, 2, 3],
+            [2, 3, 2], [4, 4, 3], [3, 3], [1, 2, 1], [5, 4, 5]];
         foreach ($enRuta as $i => [$v, $ruta, $fraccion]) {
             $viaje = Viaje::create([
                 'ruta_id' => $ruta->id, 'vehiculo_id' => $v->id, 'chofer_id' => $v->chofer_id,
                 'inicio' => now()->subMinutes(20), 'estado' => 'en_curso', 'bucle' => true,
-                'desfase_m' => (int) ($ruta->longitud_m * $fraccion), 'velocidad_ms' => [6.2, 6.8, 5.9, 7.4, 6.6][$i],
+                'desfase_m' => (int) ($ruta->longitud_m * $fraccion), 'velocidad_ms' => [6.2, 6.8, 5.9, 7.4, 6.6, 6.0, 7.0, 6.4, 6.9, 7.6][$i],
             ]);
             $abordo = $pasajeros->slice(1)->random(mt_rand(10, 24));
             foreach ($abordo as $p) {
@@ -210,6 +299,11 @@ class DatabaseSeeder extends Seeder
 
         // Favorito de Lucía
         $lucia->favoritos()->create(['ruta_id' => $r24->id]);
+    }
+
+    private function linea(Empresa $empresa, string $codigo): Linea
+    {
+        return Linea::create(['empresa_id' => $empresa->id, 'codigo' => $codigo, 'nombre' => 'Línea '.$codigo]);
     }
 
     /** Crea la ruta con su recorrido; los puntos con nombre son paraderos. */

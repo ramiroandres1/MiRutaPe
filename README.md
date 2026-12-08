@@ -83,4 +83,4 @@ En la pantalla de inicio de sesión hay botones de **entrada rápida** (solo con
 | Llegada = distancia ÷ velocidad promedio | Modelo propio con scikit-learn |
 | Pagos simulados | Pasarela real (por decidir) |
 | Recorrido guardado como JSON | `LINESTRING` con SRID 4326 |
-| Rutas de ejemplo sobre Av. Arequipa y Av. Javier Prado | Ruta real del piloto |
+| 7 rutas de ejemplo: Centro–Miraflores (24A), San Isidro–Monterrico (15), Miraflores–Chorrillos (73 y 18), Jesús María–Miraflores (9 y 40) y Callao–Aeropuerto (12C) | Ruta real del piloto |
